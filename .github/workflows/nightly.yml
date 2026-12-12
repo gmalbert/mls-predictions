@@ -67,7 +67,13 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "data_files/*.csv" "data_files/raw/*.csv" "logs/*.log" data_files/best_bets_today.json data_files/mls.db || true
-          git diff --staged --quiet \
-            || git commit -m "chore: nightly data refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+          git add -A -- data_files
+          if [ -d logs ]; then
+            git add -A -- logs
+          fi
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "chore: nightly data refresh $(date -u +'%Y-%m-%d %H:%M UTC')"
+          fi
           git push
