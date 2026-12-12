@@ -1,0 +1,104 @@
+{
+  "context": {
+    "generated_at": "2026-12-12T22:49:58.838747+00:00",
+    "feeds": {
+      "attendance": {
+        "feed": "attendance",
+        "rows": 0,
+        "status": "missing"
+      },
+      "availability": {
+        "feed": "availability",
+        "rows": 0,
+        "status": "missing"
+      },
+      "draft": {
+        "feed": "draft",
+        "rows": 0,
+        "status": "missing"
+      },
+      "events": {
+        "feed": "events",
+        "rows": 0,
+        "status": "missing"
+      },
+      "goalkeepers": {
+        "feed": "goalkeepers",
+        "rows": 0,
+        "status": "missing"
+      },
+      "goals_added": {
+        "feed": "goals_added",
+        "rows": 90,
+        "status": "stale",
+        "available_at_invalid": 0,
+        "duplicate_rows": 0,
+        "latest_available_at": "2026-09-21T11:07:13.217418+00:00",
+        "age_hours": 1979.71
+      },
+      "lineups": {
+        "feed": "lineups",
+        "rows": 0,
+        "status": "missing"
+      },
+      "managers": {
+        "feed": "managers",
+        "rows": 0,
+        "status": "missing"
+      },
+      "news": {
+        "feed": "news",
+        "rows": 0,
+        "status": "missing"
+      },
+      "ratings": {
+        "feed": "ratings",
+        "rows": 0,
+        "status": "missing"
+      },
+      "referees": {
+        "feed": "referees",
+        "rows": 0,
+        "status": "missing"
+      },
+      "transactions": {
+        "feed": "transactions",
+        "rows": 0,
+        "status": "missing"
+      },
+      "travel": {
+        "feed": "travel",
+        "rows": 0,
+        "status": "missing"
+      },
+      "weather": {
+        "feed": "weather",
+        "rows": 58,
+        "status": "ready",
+        "available_at_invalid": 0,
+        "duplicate_rows": 0,
+        "latest_available_at": "2026-12-12T22:49:58.673079+00:00",
+        "age_hours": 0.0
+      }
+    },
+    "summary": {
+      "ready": 1,
+      "stale": 1,
+      "invalid": 0,
+      "missing": 12
+    }
+  },
+  "market_odds": {
+    "feed": "multi_book_odds",
+    "rows": 0,
+    "status": "invalid",
+    "missing_columns": [
+      "available_at",
+      "book",
+      "fixture_id",
+      "market",
+      "selection",
+      "snapshot_at"
+    ]
+  }
+}
