@@ -16,13 +16,14 @@ OUT_PATH = Path("data_files/best_bets_today.json")
 SRC_PATH = Path("data_files/picks_today.csv")
 
 
-def _write(bets: list, notes: str = "") -> None:
+def _write(bets: list, notes: str = "", *, status: str | None = None) -> None:
     payload: dict = {
         "meta": {
             "sport": SPORT,
             "generated_at": datetime.now(timezone.utc).isoformat(),
             "model_version": MODEL_VERSION,
             "season": SEASON,
+            "status": status or ("ok" if bets else "no_picks"),
         },
         "bets": bets,
     }
@@ -60,17 +61,17 @@ def main() -> None:
     # MLS season roughly March–November (regular season), Dec–Jan (off)
     month = today.month
     if month in [12, 1, 2]:
-        _write([], "MLS off-season")
+        _write([], "MLS off-season", status="off_season")
         return
 
     if not SRC_PATH.exists():
-        _write([], f"picks_today.csv not found — run generate_picks.py first")
+        _write([], "picks_today.csv not found — run generate_picks.py first", status="pipeline_pending")
         return
 
     try:
         df = pd.read_csv(SRC_PATH)
     except Exception as e:
-        _write([], f"Failed to read {SRC_PATH}: {e}")
+        _write([], f"Failed to read {SRC_PATH}: {e}", status="pipeline_failed")
         return
 
     if df.empty:
@@ -121,7 +122,7 @@ def main() -> None:
         }
         bets.append(bet)
 
-    _write(bets, "" if bets else f"No qualifying MLS picks for {today}")
+    _write(bets, "" if bets else f"No qualifying MLS picks for {today}", status="ok" if bets else "no_picks")
 
 
 if __name__ == "__main__":
