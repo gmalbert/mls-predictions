@@ -1,6 +1,6 @@
 {
   "context": {
-    "generated_at": "2026-12-13T22:24:43.255513+00:00",
+    "generated_at": "2026-12-15T02:58:44.352766+00:00",
     "feeds": {
       "attendance": {
         "feed": "attendance",
@@ -34,7 +34,7 @@
         "available_at_invalid": 0,
         "duplicate_rows": 0,
         "latest_available_at": "2026-09-21T11:07:13.217418+00:00",
-        "age_hours": 2003.29
+        "age_hours": 2031.86
       },
       "lineups": {
         "feed": "lineups",
@@ -78,7 +78,7 @@
         "available_at_invalid": 0,
         "duplicate_rows": 0,
         "latest_available_at": "2026-12-12T22:49:58.673079+00:00",
-        "age_hours": 23.58
+        "age_hours": 52.15
       }
     },
     "summary": {
